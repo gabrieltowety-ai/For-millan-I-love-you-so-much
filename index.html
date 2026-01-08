@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>For Millan 💖</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      overflow: hidden;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #fff;
+      text-align: center;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(10px);
+      padding: 32px;
+      border-radius: 25px;
+      max-width: 400px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+      animation: fadeIn 1.2s ease;
+      z-index: 2;
+    }
+
+    h1 {
+      margin-top: 0;
+      font-size: 1.9rem;
+    }
+
+    .name-hearts {
+      font-size: 1.4rem;
+      letter-spacing: 6px;
+      margin-bottom: 15px;
+    }
+
+    .name-hearts span {
+      color: #ff2f6d;
+      text-shadow: 0 0 8px rgba(255,255,255,0.6);
+    }
+
+    p {
+      font-size: 1rem;
+      line-height: 1.6;
+      margin-bottom: 18px;
+    }
+
+    .poem {
+      font-style: italic;
+      opacity: 0.95;
+    }
+
+    .signature {
+      margin-top: 18px;
+      font-style: italic;
+      opacity: 0.85;
+    }
+
+    button {
+      padding: 12px 22px;
+      font-size: 1rem;
+      border-radius: 30px;
+      border: none;
+      cursor: pointer;
+      margin: 8px;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .yes {
+      background: #ff4d6d;
+      color: white;
+    }
+
+    .no {
+      background: rgba(255,255,255,0.25);
+      color: white;
+    }
+
+    button:hover {
+      transform: scale(1.08);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Floating hearts */
+    .heart {
+      position: absolute;
+      bottom: -20px;
+      color: rgba(255, 0, 100, 0.7);
+      font-size: 20px;
+      animation: floatUp linear infinite;
+    }
+
+    @keyframes floatUp {
+      from {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+      }
+      to {
+        transform: translateY(-110vh) scale(1.5);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card" id="proposal">
+
+    <!-- Hearts spelling her name -->
+    <div class="name-hearts">
+      <span>❤</span>M<span>❤</span>L<span>❤</span>L<span>❤</span>A<span>❤</span>N
+      <br>
+      C<span>❤</span>H<span>❤</span>E<span>❤</span>P<span>❤</span>T<span>❤</span>O<span>❤</span>O
+    </div>
+
+    <h1>Millan Cheptoo 💕</h1>
+
+    <p class="poem">
+      We’ve shared a chapter — one that mattered,<br>
+      even if it ended sooner than we hoped.<br>
+      I don’t want to rewrite the past,<br>
+      only to be honest about what I still feel.
+    </p>
+
+    <p class="poem">
+      When I held your hand,<br>
+      the world felt quieter,<br>
+      my heart felt lighter,<br>
+      and for that moment — everything felt right.
+    </p>
+
+    <p class="poem">
+      You’re gentle in ways you don’t notice,<br>
+      strong in ways you don’t show.<br>
+      Being around you just feels… real.
+    </p>
+
+    <p>
+      No pressure. No expectations.<br>
+      Just a genuine question from me to you.
+    </p>
+
+    <p><strong>Would you like to be my girlfriend? 💗</strong></p>
+
+    <button class="yes" onclick="yes()">Yes, I’d like that 💖</button>
+    <button class="no" onclick="no()">I appreciate this 🤍</button>
+
+    <div class="signature">— Gabriel</div>
+  </div>
+
+  <div class="card hidden" id="yes">
+    <h1>💞 Thank you</h1>
+    <p>
+      This means more than words can say.<br>
+      I promise respect, patience,<br>
+      and genuine effort — always.
+    </p>
+    <div class="signature">— Gabriel</div>
+  </div>
+
+  <div class="card hidden" id="no">
+    <h1>🤍</h1>
+    <p>
+      Thank you for reading this and being honest.<br>
+      You truly matter, and I wish you nothing but happiness.
+    </p>
+    <div class="signature">— Gabriel</div>
+  </div>
+
+  <script>
+    function yes() {
+      document.getElementById("proposal").classList.add("hidden");
+      document.getElementById("yes").classList.remove("hidden");
+    }
+
+    function no() {
+      document.getElementById("proposal").classList.add("hidden");
+      document.getElementById("no").classList.remove("hidden");
+    }
+
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.innerHTML = "❤";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = (4 + Math.random() * 4) + "s";
+      heart.style.fontSize = (16 + Math.random() * 20) + "px";
+      document.body.appendChild(heart);
+
+      setTimeout(() => heart.remove(), 8000);
+    }
+
+    setInterval(createHeart, 280);
+  </script>
+
+</body>
+</html>
